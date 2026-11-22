@@ -1,17 +1,18 @@
-public class BaseGoal
+using System.Reflection.Metadata.Ecma335;
+using System.Runtime.CompilerServices;
+
+public abstract class BaseGoal
 {
     private string _name;
     private string _description;
-    private int _points;
-    private bool _complete;
+    private int _value;
     private string _goalType;
 
-    public BaseGoal(string name, string descrition, int points, bool complete, string goalType)
+    public BaseGoal(string name, string descrition, int value, string goalType)
     {
         _name = name;
         _description = descrition;
-        _points = points;
-        _complete = complete;
+        _value = value;
         _goalType = goalType;
     }
 
@@ -19,38 +20,44 @@ public class BaseGoal
     {
         SetName();
         SetDescrition();
-        SetPoints();
-        _complete = false;
+        SetValue();
         _goalType = goalType;
 
     }
 
     private void SetName()
     {
-        Console.WriteLine("What is the name of your goal?");
+        Console.Write("What is the name of your goal?  ");
         _name = Console.ReadLine();
     }
 
     private void SetDescrition()
     {
-        Console.WriteLine("What is the descrition for the goal?");
+        Console.Write("What is the descrition for the goal?  ");
         _description = Console.ReadLine();
     }
 
-    private void SetPoints()
+    private void SetValue()
     {
-        Console.WriteLine("How many points is it worth?");
-        _points = int.Parse(Console.ReadLine());
+        Console.Write("How many points is it worth?  ");
+        _value = int.Parse(Console.ReadLine());
     }
 
-    public int MarkComplete()
+    public virtual String GetString()
     {
-        _complete = true;
-        return _points;
+        return $"{_value} points - {_name}: {_description} ({_goalType}) ";
     }
 
-    public string GetString()
+    public abstract void RecordEvent();
+    public virtual int GetPoints()
     {
-        return $"[]{_points} points - {_name}: {_description} ({_goalType}) ";
+        return _value;
     }
+
+    public virtual string GetFileString()
+    {
+        return $"{_name}#{_description}#{_value}#{_goalType}";
+    }
+
+
 }
