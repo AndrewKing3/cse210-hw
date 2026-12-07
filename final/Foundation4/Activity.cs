@@ -9,7 +9,7 @@ public abstract class Activity
         _length = length;
     }
 
-    public double GetLength()
+    protected double GetLength()
     {
         return _length;
     }
@@ -21,7 +21,7 @@ public abstract class Activity
 
     public string GetSummary()
     {
-        return $"{_date} {GetActivityType()} ({_length} min): Distance {GetDistance():0.00} km, Speed {GetSpeed():0.00} kph, pace: {GetPace():0.00} min/km";
+        return $"{_date} {GetActivityType()} ({_length} min): Distance {GetDistance():0.00} km, Speed {GetSpeed():0.00} kph, pace: {GetPace():0.00} min per km";
     }
 
 }
